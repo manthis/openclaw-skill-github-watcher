@@ -62,7 +62,7 @@ for item in "${ITEMS[@]}"; do
   
   # Determine if PR or Issue
   IS_PR=false
-  PR_DATA=$(gh pr view "$NUMBER" --repo "$REPO" --json number 2>/dev/null) && IS_PR=true
+  gh pr view "$NUMBER" --repo "$REPO" --json number &>/dev/null && IS_PR=true
   
   if $IS_PR; then
     # Fetch PR details
