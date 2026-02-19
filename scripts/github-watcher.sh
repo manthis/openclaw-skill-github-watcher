@@ -15,16 +15,18 @@ mkdir -p "$(dirname "$LOG_FILE")" "$(dirname "$STATE_FILE")"
 log() { echo "[$(date -Iseconds)] $*" >> "$LOG_FILE"; }
 die() { log "ERROR: $*"; echo "ERROR: $*" >&2; exit 1; }
 
-# Parse --dry-run flag
-for arg in "$@"; do
-  case "$arg" in
-    --dry-run) DRY_RUN=true ;;
-    --json) OUTPUT_FORMAT=json ;;
+# Parse flags
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run) DRY_RUN=true; shift ;;
+    --json|--format) OUTPUT_FORMAT=json; shift ;;
+    --items) WATCH_ITEMS="$2"; shift 2 ;;
     --help|-h)
-      echo "Usage: github-watcher.sh [--dry-run] [--json]"
+      echo "Usage: github-watcher.sh [--dry-run] [--json] [--items 'owner/repo#123,...']"
       echo "  Env: GITHUB_WATCH_ITEMS=owner/repo#123,owner/repo#456"
       echo "       GITHUB_WATCHER_STATE=path/to/state.json"
       exit 0 ;;
+    *) shift ;;
   esac
 done
 
